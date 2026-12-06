@@ -34,6 +34,22 @@ Do not ship a broad preset provider catalog as the primary setup experience. Avo
 
 A feature is not removed until its references, callers, configuration, tests, docs, and build/release paths have been checked.
 
+## Architecture audit
+
+Initial source inspection found these main seams:
+
+- `packages/ai/src/providers/index.ts` exports the large protocol/provider implementation catalog.
+- `packages/ai/src/providers/openai-compatible.ts` already provides a generic OpenAI-compatible API with configurable base URL and API-key authentication. This is the strongest starting point for both custom and local endpoints.
+- `packages/core/src/provider.ts` owns built-in provider package loading and model/provider runtime state.
+- `packages/core/src/plugin/provider.ts` registers provider-specific integration plugins, including local endpoint discovery plugins for Ollama, LM Studio, and vLLM.
+- `packages/core/src/plugin/provider/local.ts` contains reusable local endpoint discovery and model registration logic.
+- `packages/core/src/plugin/provider/opencode.ts` is a separate account/Console integration with device OAuth, token refresh, workspace config, skills, and event watches. It is not the same thing as the AI protocol provider in `packages/ai/src/providers/opencode.ts`.
+- Provider authentication and secret resolution are centralized in the AI package; preserve this boundary rather than adding ad-hoc key storage.
+
+### Audit conclusion
+
+Do not delete the large provider catalog or the local discovery modules wholesale. First establish the smallest runtime dependency graph for the CLI/TUI, then route user setup through two simple connection types while retaining the generic protocol and safe credential handling. The hosted Console integration can be removed only after its plugin registrations, consumers, flags, configuration, and tests are accounted for.
+
 ## Implementation phases
 
 1. **Baseline audit** — map package boundaries, runtime entrypoints, provider resolution, auth/config, hosted service calls, integrations, and tests. Record what is required by the CLI/TUI versus desktop/web products.
@@ -54,5 +70,6 @@ A feature is not removed until its references, callers, configuration, tests, do
 
 - Official upstream fork verified: `anomalyco/opencode`
 - Default upstream branch at fork time: `dev`
-- Initial product direction documented.
-- Provider/service audit and implementation are still pending.
+- ORANGE CODE development branch created: `orange-code`
+- Product README and engineering plan committed.
+- Initial provider architecture audit recorded; implementation and full runtime dependency audit remain pending.
