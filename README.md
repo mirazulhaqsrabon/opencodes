@@ -1,27 +1,27 @@
 # ORANGE CODE
 
-**A focused, open-source terminal coding agent.**
+**An open-source AI coding agent, rebranded from OpenCode.**
 
-ORANGE CODE is a community-maintained derivative of [OpenCode](https://github.com/anomalyco/opencode), focused on a simple provider setup and a dependable terminal-first coding workflow.
+ORANGE CODE keeps the upstream OpenCode experience and provider ecosystem while removing OpenCode's own hosted model offering and account connection.
 
-## Project direction
+## What stays
 
-- **Custom API** — configure an OpenAI-compatible API with your own base URL, API key, and model ID.
-- **Local model** — connect to a local OpenAI-compatible endpoint, including tools such as Ollama, LM Studio, and vLLM.
-- **Core workflow** — explore and edit project files, run approved shell commands, inspect Git changes, and manage coding sessions.
-- **No hosted account requirement** — the intended product workflow will not require an ORANGE CODE cloud account.
+- Existing terminal CLI and TUI
+- Existing provider integrations and authentication flows
+- Local model connections and local model discovery
+- Existing project, file-editing, shell-permission, Git, and session workflows
+- Existing upstream features unless explicitly changed in this repository
 
-Provider simplification and service removal are planned changes; they are not claimed to be complete yet.
+## What changes
+
+- Product identity and logo become **ORANGE CODE**
+- OpenCode-hosted Free Models and the OpenCode account/Console connection are removed
+- Other provider connections remain available
 
 ## Status
 
-ORANGE CODE is in early development. The upstream codebase is being audited before provider and service integrations are changed. Until those changes are implemented and tested, existing upstream behavior may remain.
-
-## Development
-
-This repository follows the upstream Bun/TypeScript monorepo structure. See [AGENTS.md](./AGENTS.md) for repository-specific development and verification rules.
+This is an early-stage community-maintained rebrand. Some user-facing labels and build/package identifiers may still be upstream-branded while the rebrand is completed and verified.
 
 ## Upstream and licensing
 
 ORANGE CODE is derived from [anomalyco/opencode](https://github.com/anomalyco/opencode). It is not affiliated with or endorsed by the OpenCode team. The upstream MIT license and applicable copyright notices are retained in [LICENSE](./LICENSE).
-
